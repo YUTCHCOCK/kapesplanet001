@@ -192,51 +192,103 @@ nav a:hover::after, nav a.active::after { transform: scaleX(1); }
 .stat strong { display: block; font-size: 1.8rem; color: var(--primary); margin-bottom: 6px; }
 .stat span { color: var(--muted); }
 
-/* ---------- About 연혁 ---------- */
-.history-label {
-    max-width: 1300px;
-    margin: 0 auto 30px;
-    font-size: 2.4rem;
+/* ---------- About 제작 분야 카드 ---------- */
+.service-grid {
+    max-width: 1100px;
+    margin: 0 auto 70px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+.service-grid li {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 28px 26px;
+    transition: transform .3s, border-color .3s;
+}
+.service-grid li:hover { transform: translateY(-6px); border-color: var(--primary); }
+.service-grid i { font-size: 1.6rem; color: var(--primary); margin-bottom: 14px; display: block; }
+.service-grid b { display: block; font-size: 1.2rem; margin-bottom: 6px; }
+.service-grid p { color: var(--muted); font-size: .95rem; line-height: 1.6; }
+.service-grid small { color: #999; font-size: .85rem; }
+
+/* ---------- About 대표 한 줄 소개 ---------- */
+.about-founder {
+    max-width: 1000px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    padding: 30px;
+    border-left: 4px solid var(--primary);
+    background: linear-gradient(90deg, rgba(255, 90, 0, .08), transparent);
+    border-radius: 0 14px 14px 0;
+}
+.about-founder img { width: 110px; height: 110px; object-fit: cover; border-radius: 50%; flex-shrink: 0; }
+.about-founder p { font-size: 1.05rem; line-height: 1.8; color: var(--muted); }
+.about-founder b { color: var(--text); }
+.about-founder a { display: inline-block; margin-top: 6px; color: var(--primary); font-weight: 600; }
+.about-founder a:hover { text-decoration: underline; }
+
+/* 버튼 (연혁 보기 등) */
+.about-more { text-align: center; margin-top: 60px; }
+.btn-outline {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 32px;
+    border: 2px solid var(--primary);
+    border-radius: 40px;
+    color: var(--primary);
+    font-weight: 700;
+    transition: background-color .3s, color .3s;
+}
+.btn-outline:hover { background: var(--primary); color: #fff; }
+
+/* ---------- History 페이지 ---------- */
+.subpage header { background: rgba(0, 0, 0, .9); }
+.history-page { padding-top: calc(var(--header-h) + 100px); min-height: 80vh; }
+.year-timeline { max-width: 900px; margin: 0 auto; }
+.year-block {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 40px;
+    padding: 40px 0;
+    border-top: 1px solid var(--line);
+}
+.year-block:last-child { border-bottom: 1px solid var(--line); }
+.year {
+    font-size: 3rem;
     font-weight: 800;
-    letter-spacing: .02em;
+    line-height: 1;
     color: var(--primary);
 }
-.history {
-    list-style: none;
-    max-width: 1300px;
-    margin: 0 auto;
-    display: grid;
-    grid-template-columns: repeat(8, 1fr);
-    align-items: end;
-    border-bottom: 2px solid var(--primary);
-}
-.history li {
+.year-block ul { border-left: 2px solid var(--primary); }
+.year-block li {
     position: relative;
-    padding: 0 10px 0 14px;
-    border-left: 2px solid var(--primary);
-    font-size: .85rem;
-    line-height: 1.5;
-    white-space: nowrap;
+    display: flex;
+    gap: 20px;
+    padding: 0 0 22px 28px;
+    font-size: 1.1rem;
 }
-/* 슬라이드처럼 높낮이를 엇갈리게 */
-.history li:nth-child(odd)  { padding-bottom: 40px; }
-.history li:nth-child(even) { padding-bottom: 150px; }
-.history li::after {
+.year-block li:last-child { padding-bottom: 0; }
+.year-block li::before {
     content: '';
     position: absolute;
-    left: -9px; bottom: -9px;
-    width: 16px; height: 16px;
+    left: -8px; top: 8px;
+    width: 14px; height: 14px;
     border-radius: 50%;
     background: var(--primary);
 }
-.history time {
-    display: block;
-    color: var(--primary);
-    font-size: 1.15rem;
+.year-block time {
+    flex-shrink: 0;
+    width: 36px;
+    color: #888;
     font-weight: 700;
-    margin-bottom: 4px;
+    font-variant-numeric: tabular-nums;
 }
-.history small { color: var(--muted); font-size: .8rem; }
+.year-block small { display: block; color: var(--muted); font-size: .9rem; margin-top: 2px; }
 
 /* ---------- Work ---------- */
 .work-filter { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-bottom: 50px; }
@@ -411,26 +463,9 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--primary); outli
     .contact-logo { width: 260px; }
 }
 
-/* 화면이 좁으면 연혁을 세로로 */
+/* 화면이 좁으면 카드 2줄 */
 @media (max-width: 1100px) {
-    .history {
-        grid-template-columns: 1fr;
-        border-bottom: 0;
-        border-left: 2px solid var(--primary);
-        max-width: 560px;
-        margin-left: auto;
-        margin-right: auto;
-    }
-    .history-label { max-width: 560px; }
-    .history li,
-    .history li:nth-child(odd),
-    .history li:nth-child(even) {
-        border-left: 0;
-        padding: 0 0 26px 26px;
-    }
-    .history li:last-child { padding-bottom: 0; }
-    .history li { white-space: normal; }
-    .history li::after { left: -9px; top: 6px; bottom: auto; }
+    .service-grid { grid-template-columns: repeat(2, 1fr); }
 }
 
 @media (max-width: 860px) {
@@ -475,6 +510,19 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--primary); outli
     .about-description br { display: none; }
     .about-stats { grid-template-columns: 1fr; gap: 24px; }
     .stat strong { font-size: 1.5rem; }
+    .service-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 50px; }
+    .service-grid li { padding: 20px 16px; }
+    .service-grid b { font-size: 1.02rem; }
+    .service-grid p { font-size: .85rem; }
+    .service-grid p br { display: none; }
+    .about-founder { flex-direction: column; text-align: center; border-left: 0; border-top: 4px solid var(--primary); border-radius: 0 0 14px 14px; padding: 26px 20px; background: linear-gradient(180deg, rgba(255, 90, 0, .08), transparent); }
+    .about-founder img { width: 90px; height: 90px; }
+    .about-founder p { font-size: .98rem; }
+
+    .history-page { padding-top: calc(var(--header-h) + 60px); }
+    .year-block { grid-template-columns: 1fr; gap: 20px; padding: 30px 0; }
+    .year { font-size: 2.2rem; }
+    .year-block li { font-size: 1rem; }
 
     .work-grid { grid-template-columns: 1fr; }
     .video-label { opacity: 1; }

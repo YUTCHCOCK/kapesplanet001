@@ -19,18 +19,21 @@ document.addEventListener('click', e => {
 
 // 2. 스크롤하면 헤더 배경 진하게 + 스크롤 안내 숨기기 + 현재 메뉴 표시
 const scrollIndicator = document.querySelector('.scroll-indicator');
-const sections = [...navLinks].map(a => document.querySelector(a.getAttribute('href')));
+// 같은 페이지 안의 메뉴(#about 처럼 #으로 시작)만 스크롤 위치에 따라 표시
+const pageLinks = [...navLinks].filter(a => a.getAttribute('href').startsWith('#'));
+const sections = pageLinks.map(a => document.querySelector(a.getAttribute('href')));
 
 function onScroll() {
     const y = window.scrollY;
     header.classList.toggle('scrolled', y > 50);
     if (scrollIndicator) scrollIndicator.classList.toggle('hide', y > 80);
 
+    if (!pageLinks.length) return; // History 같은 하위 페이지는 건너뜀
     let current = 0;
     sections.forEach((sec, i) => {
         if (sec && sec.getBoundingClientRect().top <= window.innerHeight * 0.4) current = i;
     });
-    navLinks.forEach((a, i) => a.classList.toggle('active', i === current));
+    pageLinks.forEach((a, i) => a.classList.toggle('active', i === current));
 }
 window.addEventListener('scroll', onScroll, { passive: true });
 onScroll();
@@ -52,13 +55,16 @@ cards.forEach(card => {
 });
 
 function closeModal() {
+    if (!modal) return;
     modal.hidden = true;
     modalFrame.src = '';
     document.body.style.overflow = '';
 }
-document.getElementById('modalClose').addEventListener('click', closeModal);
-modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && !modal.hidden) closeModal(); });
+if (modal) {
+    document.getElementById('modalClose').addEventListener('click', closeModal);
+    modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !modal.hidden) closeModal(); });
+}
 
 // 4. Work 필터 버튼
 document.querySelectorAll('.filter-btn').forEach(btn => {
