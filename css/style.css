@@ -1,5 +1,5 @@
 /* =========================================================
-   KAPES PLANET · 원숭이행성 홈페이지 스타일
+   KAPES PLANET · 케이프스플래닛 홈페이지 스타일
    색을 바꾸고 싶으면 아래 :root 의 값만 바꾸면 됩니다.
    ========================================================= */
 :root {
@@ -125,7 +125,7 @@ nav a:hover::after, nav a.active::after { transform: scaleX(1); }
     font-weight: 700;
     line-height: 1.2;
     clip-path: inset(0 100% 0 0);
-    animation: typing 1.5s steps(5) 2.8s forwards, colorCycle 6.5s linear 5s infinite;
+    animation: typing 1.5s steps(7) 2.8s forwards, colorCycle 6.5s linear 5s infinite;
 }
 @keyframes typing { to { clip-path: inset(0 0 0 0); } }
 @keyframes colorCycle {
