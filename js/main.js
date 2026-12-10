@@ -78,5 +78,13 @@ document.querySelectorAll('.filter-btn').forEach(btn => {
     });
 });
 
+// 4-1. About 카드 클릭 → Work 해당 카테고리 보여주기
+document.querySelectorAll('[data-go]').forEach(link => {
+    link.addEventListener('click', () => {
+        const btn = document.querySelector(`.filter-btn[data-filter="${link.dataset.go}"]`);
+        if (btn) btn.click();
+    });
+});
+
 // 5. 푸터 연도 자동 갱신
 document.getElementById('year').textContent = new Date().getFullYear();

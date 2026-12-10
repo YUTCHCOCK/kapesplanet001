@@ -85,14 +85,16 @@
         </p>
     </div>
 
-    <!-- 제작 분야: 카드 추가는 <li> 한 덩어리를 복사하면 됩니다 (아이콘은 fontawesome.com 에서 이름 검색) -->
+    <!-- 제작 분야: 카드 추가는 <li> 한 덩어리를 복사하면 됩니다 (아이콘은 fontawesome.com 에서 이름 검색)
+         data-go 가 있는 카드는 클릭하면 Work 섹션의 해당 카테고리(ad / mv / youtube)로 이동합니다. -->
     <ul class="service-grid">
-        <li><i class="fas fa-bullhorn"></i><b>광고 · 브랜디드</b><p>TV·디지털 광고, 브랜디드 웹예능<br><small>SK ADT캡스 등</small></p></li>
-        <li><i class="fas fa-film"></i><b>드라마 · 영화</b><p>OTT 드라마와 글로벌 공동제작 영화 IP 기획·개발</p></li>
-        <li><i class="fas fa-tv"></i><b>예능 · 리얼리티</b><p>K-pop 예능, 오디션·리얼리티 포맷 기획·제작</p></li>
-        <li><i class="fab fa-youtube"></i><b>유튜브 채널</b><p>채널 기획부터 운영까지<br><small>〈시방솔비〉 〈프로듀서 이상민〉</small></p></li>
-        <li><i class="fas fa-music"></i><b>뮤직비디오 · 숏폼</b><p>뮤직비디오, 디지털 필름, 숏폼 콘텐츠</p></li>
-        <li><i class="fas fa-wand-magic-sparkles"></i><b>AI 프로덕션</b><p>특허 기반 AI 프리프로덕션으로 더 빠르고 정확한 제작</p></li>
+        <li><a href="#work" data-go="ad"><i class="fas fa-bullhorn"></i><b>광고 · 브랜디드 콘텐츠</b><p>TV·디지털 광고, 브랜디드 웹예능, 디지털 필름<br><small>SK ADT캡스 등</small></p><span class="go">작업 보기 →</span></a></li>
+        <li><a href="#work" data-go="mv"><i class="fas fa-music"></i><b>뮤직비디오</b><p>아티스트의 세계관을 담는 뮤직비디오<br><small>HYNN(박혜원) '주인공 연습' '3일 후'</small></p><span class="go">작업 보기 →</span></a></li>
+        <li><a href="#work" data-go="youtube"><i class="fab fa-youtube"></i><b>유튜브 채널</b><p>채널 기획부터 운영까지<br><small>〈시방솔비〉 〈프로듀서 이상민〉 〈카피추〉</small></p><span class="go">작업 보기 →</span></a></li>
+        <li><i class="fas fa-tv"></i><b>예능</b><p>K-pop 예능, 오디션 포맷 기획·제작</p></li>
+        <li><i class="fas fa-clapperboard"></i><b>드라마</b><p>OTT 드라마 IP 기획·개발</p></li>
+        <li><i class="fas fa-film"></i><b>영화</b><p>영국 Imaginarium과 글로벌 공동제작 영화 기획·개발</p></li>
+        <li class="wide"><i class="fas fa-wand-magic-sparkles"></i><b>AI 프로덕션</b><p>특허 기반 AI 프리프로덕션으로 더 빠르고 정확한 제작</p></li>
     </ul>
 
     <!-- 대표 경력 한 줄 소개 -->
@@ -115,7 +117,7 @@
 <!-- ===== Work =====
      영상 추가 방법: 아래 <button class="video-card"> 한 덩어리를 복사해서
      data-id 에 유튜브 영상 ID(주소 맨 끝 11자리)를 넣고,
-     data-category 는 mv / film / branded / youtube 중 하나로 적으면 됩니다. -->
+     data-category 는 mv / ad / youtube 중 하나로 적으면 됩니다. -->
 <section class="section section-alt" id="work">
     <div class="section-header">
         <h2 class="section-title">Work</h2>
@@ -123,9 +125,8 @@
     </div>
     <div class="work-filter">
         <button class="filter-btn active" data-filter="all">전체</button>
+        <button class="filter-btn" data-filter="ad">광고</button>
         <button class="filter-btn" data-filter="mv">뮤직비디오</button>
-        <button class="filter-btn" data-filter="film">디지털 필름</button>
-        <button class="filter-btn" data-filter="branded">브랜디드</button>
         <button class="filter-btn" data-filter="youtube">유튜브 채널</button>
     </div>
     <div class="work-grid">
@@ -135,16 +136,16 @@
         <button class="video-card" data-id="7tp45qgQuCQ" data-category="mv">
             <span class="video-label"><b>HYNN '3일 후'</b><small>Music Video</small></span>
         </button>
-        <button class="video-card" data-id="MVwP884gAtQ" data-category="film">
+        <button class="video-card" data-id="MVwP884gAtQ" data-category="ad">
             <span class="video-label"><b>디지털 필름</b><small>Digital Film</small></span>
         </button>
-        <button class="video-card" data-id="pqDtXGHiqEE" data-category="film">
+        <button class="video-card" data-id="pqDtXGHiqEE" data-category="ad">
             <span class="video-label"><b>디지털 필름</b><small>Digital Film</small></span>
         </button>
-        <button class="video-card" data-id="-ZQ2FUDAZe0" data-category="branded">
+        <button class="video-card" data-id="-ZQ2FUDAZe0" data-category="ad">
             <span class="video-label"><b>웹예능</b><small>Branded</small></span>
         </button>
-        <button class="video-card" data-id="ReKv0Yf5v-g" data-category="branded">
+        <button class="video-card" data-id="ReKv0Yf5v-g" data-category="ad">
             <span class="video-label"><b>웹예능</b><small>Branded</small></span>
         </button>
         <button class="video-card" data-id="UGfz4VKEd9U" data-category="youtube">
@@ -152,6 +153,9 @@
         </button>
         <button class="video-card" data-id="1yNyfxqeG9Q" data-category="youtube">
             <span class="video-label"><b>유튜브 채널</b><small>YouTube</small></span>
+        </button>
+        <button class="video-card" data-id="ga2oVnZFHG8" data-category="youtube">
+            <span class="video-label"><b>카피추</b><small>YouTube</small></span>
         </button>
     </div>
     <img class="watermark" src="img/monkey_text_logo.png" alt="" loading="lazy">

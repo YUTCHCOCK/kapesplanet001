@@ -212,6 +212,11 @@ nav a:hover::after, nav a.active::after { transform: scaleX(1); }
 .service-grid b { display: block; font-size: 1.2rem; margin-bottom: 6px; }
 .service-grid p { color: var(--muted); font-size: .95rem; line-height: 1.6; }
 .service-grid small { color: #999; font-size: .85rem; }
+.service-grid li.wide { grid-column: 1 / -1; }
+/* 클릭되는 카드 (Work로 이동) */
+.service-grid li:has(> a) { padding: 0; }
+.service-grid a { display: block; height: 100%; padding: 28px 26px; }
+.service-grid .go { display: inline-block; margin-top: 12px; color: var(--primary); font-size: .9rem; font-weight: 600; }
 
 /* ---------- About 대표 한 줄 소개 ---------- */
 .about-founder {
@@ -511,7 +516,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--primary); outli
     .about-stats { grid-template-columns: 1fr; gap: 24px; }
     .stat strong { font-size: 1.5rem; }
     .service-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 50px; }
-    .service-grid li { padding: 20px 16px; }
+    .service-grid li, .service-grid a { padding: 20px 16px; }
+    .service-grid li:has(> a) { padding: 0; }
     .service-grid b { font-size: 1.02rem; }
     .service-grid p { font-size: .85rem; }
     .service-grid p br { display: none; }
